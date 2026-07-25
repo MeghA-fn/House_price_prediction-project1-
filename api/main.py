@@ -1,6 +1,7 @@
 import joblib
 import pandas as pd
 from fastapi import FastAPI
+from prometheus_fastapi_instrumentator import Instrumentator
 
 from api.schemas import HouseData
 
@@ -8,6 +9,8 @@ app = FastAPI(
     title="House Price Prediction API",
     version="1.0"
 )
+
+Instrumentator().instrument(app).expose(app)
 
 model = joblib.load("models/best_model.pkl")
 
