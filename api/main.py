@@ -12,7 +12,13 @@ app = FastAPI(
 
 Instrumentator().instrument(app).expose(app)
 
-model = joblib.load("models/best_model.pkl")
+model = None
+
+def get_model():
+    global model
+    if model is None:
+        model = joblib.load("models/best_model.pkl")
+    return model
 
 
 @app.get("/")
@@ -38,6 +44,7 @@ def predict(data: HouseData):
         "Area Category": data.Area_Category
     }])
 
+    model = get_model()
     prediction = model.predict(input_df)
 
     return {
